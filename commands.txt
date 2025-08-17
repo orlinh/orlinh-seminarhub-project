@@ -1,0 +1,17 @@
+# Authenticate to Azure CLI
+az login
+
+# Initialize Terraform (downloads providers)
+terraform init
+
+# Validate the Terraform files for correctness
+terraform validate
+
+# Plan the deployment to see what resources will be created
+terraform plan -var-file="values.tfvars" -out="tfplan"
+
+# Apply the plan to create the resources in Azure
+terraform apply "tfplan"
+
+# After verifying the deployment, destroy the resources to avoid costs
+terraform destroy -var-file="values.tfvars"
